@@ -10,9 +10,13 @@ import { cn } from "@/lib/utils"
 import Link from "next/link"
 import { ContactFormModal } from "@/components/contact-form-modal"
 import { useState } from "react"
+import { usePathname } from "next/navigation"
 
 export default function Navbar() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false)
+  const pathname = usePathname()
+
+  if (pathname.startsWith("/playbook")) return null
 
   return (
     <>
