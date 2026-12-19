@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
-import { cookies } from "next/headers"
 import Link from "next/link"
-import { ArrowDownToLine, ArrowRight, Check, LockKeyhole, Sparkles } from "lucide-react"
+import { ArrowDownToLine, ArrowRight, Check, Sparkles } from "lucide-react"
 import { CalendlyEmbed } from "./calendly-embed"
-import { LinkedInConsent } from "./linkedin-consent"
+import { LinkedInInsight } from "./linkedin-insight"
 
 export const metadata: Metadata = {
   title: "Dein KI-Akquise-Playbook",
@@ -11,13 +10,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 }
 
-export default async function PlaybookPage() {
-  const cookieStore = await cookies()
-  const consentCookie = cookieStore.get("linkedin-marketing-consent")?.value
-  const initialConsent = consentCookie === "granted" ? "granted" : consentCookie === "denied" ? "denied" : "unset"
-
+export default function PlaybookPage() {
   return (
     <main className="playbook-page relative left-1/2 w-screen -translate-x-1/2 overflow-hidden bg-[#f4f4f0] text-[#202522]">
+      <LinkedInInsight />
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
         <Link href="/" className="text-sm font-bold tracking-tight">bogdanlekic.com</Link>
         <span className="hidden text-xs font-medium uppercase tracking-[0.18em] text-[#6b716c] sm:block">Kostenloses Playbook</span>
@@ -110,9 +106,7 @@ export default async function PlaybookPage() {
       <footer className="border-t border-[#dfe3dc] bg-white px-5 py-8 sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-[#727a73]">Bogdan Lekić · KI-Automatisierung & Vertriebssysteme für B2B</p>
-          <div className="flex items-center gap-2 text-xs text-[#727a73]"><LockKeyhole className="size-3.5" aria-hidden="true" />LinkedIn-Tracking nur mit deiner Einwilligung</div>
         </div>
-        <LinkedInConsent initialConsent={initialConsent} />
       </footer>
     </main>
   )

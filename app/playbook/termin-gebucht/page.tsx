@@ -1,21 +1,17 @@
 import type { Metadata } from "next"
-import { cookies } from "next/headers"
 import Link from "next/link"
 import { CalendarCheck2, ArrowRight } from "lucide-react"
-import { LinkedInConsent, type MarketingConsent } from "../linkedin-consent"
+import { LinkedInInsight } from "../linkedin-insight"
 
 export const metadata: Metadata = {
   title: "Termin bestätigt",
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 }
 
-export default async function BookingConfirmedPage() {
-  const cookieStore = await cookies()
-  const consentCookie = cookieStore.get("linkedin-marketing-consent")?.value
-  const initialConsent: MarketingConsent = consentCookie === "granted" ? "granted" : consentCookie === "denied" ? "denied" : "unset"
-
+export default function BookingConfirmedPage() {
   return (
     <main className="playbook-page relative left-1/2 flex min-h-screen w-screen -translate-x-1/2 flex-col bg-[#f4f4f0] px-5 py-8 text-[#202522] sm:px-8">
+      <LinkedInInsight />
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between">
         <Link href="/" className="text-sm font-bold tracking-tight">bogdanlekic.com</Link>
         <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#6b716c]">Potenzialanalyse</span>
@@ -27,10 +23,7 @@ export default async function BookingConfirmedPage() {
         <p className="mt-5 max-w-xl text-lg leading-8 text-[#616a63]">Du erhältst die Terminbestätigung und alle Details direkt von Calendly per E-Mail.</p>
         <Link href="/playbook" className="mt-8 inline-flex items-center gap-2 font-semibold underline decoration-[#2b7654] decoration-2 underline-offset-4 hover:text-[#2b7654]">Zurück zum Playbook <ArrowRight className="size-4" aria-hidden="true" /></Link>
       </section>
-      <footer className="mx-auto w-full max-w-6xl border-t border-[#dfe3dc] bg-transparent pt-5 text-xs text-[#727a73]">
-        LinkedIn-Tracking nur mit deiner Einwilligung.
-        <LinkedInConsent initialConsent={initialConsent} />
-      </footer>
+      <footer className="mx-auto w-full max-w-6xl border-t border-[#dfe3dc] bg-transparent pt-5 text-xs text-[#727a73]" />
     </main>
   )
 }
